@@ -1,4 +1,3 @@
-import { pipeline } from '../data/mockPipeline.js'
-import { simulateRequest } from './simulateRequest.js'
+import { apiGet } from './apiClient.js'
 
-export const getPipelineStatus = () => simulateRequest(pipeline)
+export const getPipelineStatus = () => apiGet('/pipeline')

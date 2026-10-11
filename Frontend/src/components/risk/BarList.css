@@ -1,0 +1,28 @@
+.bar-row {
+  display: grid;
+  grid-template-columns: 170px 1fr 70px;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+  font-size: var(--text-md);
+}
+
+.bar-label { text-transform: capitalize; }
+
+.bar-track {
+  height: 8px;
+  background: var(--color-border);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.bar-track i {
+  display: block;
+  height: 100%;
+  background: var(--color-primary);
+}
+
+.bar-text {
+  text-align: right;
+  color: var(--color-muted);
+}

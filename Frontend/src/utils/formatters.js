@@ -6,3 +6,5 @@ export const formatMoney = (value) => money.format(value)
 export const formatNumber = (value) => number.format(value)
 export const formatDate = (value) =>
   new Date(value).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: TIME_ZONE })
+
+export const formatDuration = (ms) => (ms < 1000 ? `${ms} ms` : `${(ms / 1000).toFixed(1)} s`)
