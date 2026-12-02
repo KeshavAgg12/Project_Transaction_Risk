@@ -1,51 +1,51 @@
 {
-  "run_id": "9274b8246c3f",
-  "started_at": "2026-10-04T03:54:12.258890+00:00",
-  "finished_at": "2026-10-04T03:54:46.047049+00:00",
+  "run_id": "95f58f741d68",
+  "started_at": "2026-12-02T05:33:06.153926+00:00",
+  "finished_at": "2026-12-02T05:33:26.313856+00:00",
   "status": "success",
   "source": "synthetic",
   "total_rows": 100000,
-  "model_version": "lgbm-20261004-0924",
+  "model_version": "rf-20261202-1103",
   "per_level": {
-    "LOW": 98555,
-    "MEDIUM": 473,
-    "HIGH": 226,
-    "CRITICAL": 746
+    "LOW": 98523,
+    "MEDIUM": 575,
+    "HIGH": 304,
+    "CRITICAL": 598
   },
   "per_decision": {
-    "Approved": 98555,
-    "Review": 699,
-    "Blocked": 746
+    "Approved": 98523,
+    "Review": 879,
+    "Blocked": 598
   },
-  "alerts_created": 1445,
+  "alerts_created": 1477,
   "test_metrics": {
-    "precision": 0.792,
-    "recall": 0.495,
-    "f1": 0.6092307692307692,
-    "pr_auc": 0.6201494098933504,
-    "roc_auc": 0.9197438137755103,
+    "precision": 0.7288732394366197,
+    "recall": 0.5175,
+    "f1": 0.6052631578947368,
+    "pr_auc": 0.6018981780897067,
+    "roc_auc": 0.9140413903061223,
     "confusion_matrix": [
       [
-        19548,
-        52
+        19523,
+        77
       ],
       [
-        202,
-        198
+        193,
+        207
       ]
     ],
-    "threshold": 0.3999999999999999,
+    "threshold": 0.3,
     "n_test": 20000,
     "n_test_fraud": 400,
-    "train_window_end": "2026-09-01 14:47:59+05:30",
-    "test_window_start": "2026-09-15 20:26:24+05:30"
+    "train_window_end": "2026-10-30 14:47:59+05:30",
+    "test_window_start": "2026-11-13 20:26:24+05:30"
   },
   "stages": [
     {
       "name": "Ingest",
-      "started_at": "2026-10-04T03:54:12.258900+00:00",
-      "finished_at": "2026-10-04T03:54:12.575321+00:00",
-      "duration_ms": 316,
+      "started_at": "2026-12-02T05:33:06.153935+00:00",
+      "finished_at": "2026-12-02T05:33:06.375821+00:00",
+      "duration_ms": 221,
       "rows_in": 0,
       "rows_out": 100000,
       "error_count": 0,
@@ -54,9 +54,9 @@
     },
     {
       "name": "Validate",
-      "started_at": "2026-10-04T03:54:12.575739+00:00",
-      "finished_at": "2026-10-04T03:54:12.715075+00:00",
-      "duration_ms": 139,
+      "started_at": "2026-12-02T05:33:06.376242+00:00",
+      "finished_at": "2026-12-02T05:33:06.477560+00:00",
+      "duration_ms": 101,
       "rows_in": 100000,
       "rows_out": 100000,
       "error_count": 0,
@@ -65,20 +65,20 @@
     },
     {
       "name": "Model",
-      "started_at": "2026-10-04T03:54:12.715585+00:00",
-      "finished_at": "2026-10-04T03:54:13.607536+00:00",
-      "duration_ms": 891,
+      "started_at": "2026-12-02T05:33:06.477776+00:00",
+      "finished_at": "2026-12-02T05:33:11.425802+00:00",
+      "duration_ms": 4948,
       "rows_in": 100000,
       "rows_out": 100000,
       "error_count": 0,
       "status": "success",
-      "message": "trained (requested) lgbm-20261004-0924; test F1=0.609"
+      "message": "trained (requested) rf-20261202-1103; test F1=0.605"
     },
     {
       "name": "Score & Report",
-      "started_at": "2026-10-04T03:54:13.608628+00:00",
-      "finished_at": "2026-10-04T03:54:46.046669+00:00",
-      "duration_ms": 32438,
+      "started_at": "2026-12-02T05:33:11.425935+00:00",
+      "finished_at": "2026-12-02T05:33:26.313464+00:00",
+      "duration_ms": 14887,
       "rows_in": 100000,
       "rows_out": 100000,
       "error_count": 0,

@@ -16,7 +16,6 @@ calibrated fraud model, scores **every** row, and loads results into PostgreSQL.
 | `model.py` | `train_model`, `compare_models`, `load_model`, `predict_batch`, `predict_one` |
 | `pipeline.py` | Orchestration: Ingest -> Validate -> Model (train/load) -> Score & Report |
 | `db.py`, `schema.sql`, `create_schema.py` | PostgreSQL schema, idempotent bulk load, run logging, manual-transaction helpers |
-| `dashboard.py` | Local matplotlib report from the scored CSV (INR, score-band chart) |
 | `acceptance_checks.py` | Runs the six acceptance checks |
 
 ## Stages
@@ -51,7 +50,6 @@ python pipeline.py --train --rows 100000 --model lightgbm   # train + score
 python pipeline.py                                          # score with the saved model
 python pipeline.py --source csv --csv output/transactions_raw.csv
 python generate_data.py --rows 100000                       # write raw CSV only
-python dashboard.py                                         # build output/dashboard.png
 python acceptance_checks.py                                 # acceptance checks
 ```
 
@@ -59,8 +57,12 @@ python acceptance_checks.py                                 # acceptance checks
 
 ```bash
 python create_schema.py                  # creates tables and indexes (safe to re-run)
-python pipeline.py --load-db             # scores and upserts transactions, run, stages, model version
+python pipeline.py --train --load-db     # retrain and update the DB-backed frontend model and results
+python pipeline.py --load-db             # use the saved model and sync its results to PostgreSQL
 ```
+
+The Risk Analysis page reads the active model from PostgreSQL. Running with `--train` alone updates the local model
+artifact and report, but the page keeps showing the previous model until you also run with `--load-db`.
 
 Loads use chunked `execute_values` with `ON CONFLICT (transaction_id) DO UPDATE`, so re-running never duplicates rows
 and existing `alert_status` values (e.g. `investigating`) are preserved. An alert (`alert_status='open'`) is created

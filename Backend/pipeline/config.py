@@ -66,7 +66,6 @@ OUTPUT_DIR = Path(os.getenv("OUTPUT_DIR", BASE_DIR / "output"))
 SCORED_CSV = OUTPUT_DIR / "transactions_scored.csv"
 RAW_CSV = OUTPUT_DIR / "transactions_raw.csv"
 REPORT_JSON = OUTPUT_DIR / "pipeline_report.json"
-DASHBOARD_PNG = OUTPUT_DIR / "dashboard.png"
 
 # --- Manual transaction ids ---------------------------------------------------
 MANUAL_TXN_PREFIX = "TXN-M"
